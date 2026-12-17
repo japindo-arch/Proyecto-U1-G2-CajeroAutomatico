@@ -19,97 +19,293 @@ public class VistaLogin extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        pnlCabecera = new javax.swing.JPanel();
+        lblTitulo = new javax.swing.JLabel();
+        lblMateria = new javax.swing.JLabel();
+        pnlPantalla = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         txtCuenta = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         txtPin = new javax.swing.JPasswordField();
-        btnIngresar = new javax.swing.JButton();
-        btnSalir = new javax.swing.JButton();
         lblMensaje = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
+        pnlTeclado = new javax.swing.JPanel();
+        btn1 = new javax.swing.JButton();
+        btn2 = new javax.swing.JButton();
+        btn3 = new javax.swing.JButton();
+        btn4 = new javax.swing.JButton();
+        btn5 = new javax.swing.JButton();
+        btn6 = new javax.swing.JButton();
+        btn7 = new javax.swing.JButton();
+        btn8 = new javax.swing.JButton();
+        btn9 = new javax.swing.JButton();
+        btn0 = new javax.swing.JButton();
+        btnCancelar = new javax.swing.JButton();
+        btnBorrar = new javax.swing.JButton();
+        btnIngresar = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        txtLogica = new javax.swing.JTextArea();
+        txtResolucion = new javax.swing.JEditorPane();
+        pnlProbabilidad = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        lblProbabilidad = new javax.swing.JLabel();
+        lblEspacio = new javax.swing.JLabel();
+        lblEvento = new javax.swing.JLabel();
+        lblComplemento = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        btnSeguridad = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Cajero Automático - Ingreso");
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(20, 33, 61));
+        jPanel1.setBackground(new java.awt.Color(226, 230, 233));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(252, 186, 3));
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("CAJERO AUTOMÁTICO");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 720, 40));
+        pnlCabecera.setBackground(new java.awt.Color(11, 93, 75));
+        pnlCabecera.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lblTitulo.setText("CAJERO AUTOMÁTICO");
+        pnlCabecera.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 12, 600, 40));
+
+        lblMateria.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblMateria.setForeground(new java.awt.Color(168, 224, 200));
+        lblMateria.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblMateria.setText("Modelos Discretos · Parcial 2");
+        pnlCabecera.add(lblMateria, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 12, 376, 40));
+
+        jPanel1.add(pnlCabecera, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 64));
+
+        pnlPantalla.setBackground(new java.awt.Color(16, 52, 46));
+        pnlPantalla.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("Bienvenido");
+        pnlPantalla.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 16, 490, 32));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Número de cuenta:");
-        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 90, -1, -1));
+        jLabel2.setForeground(new java.awt.Color(168, 224, 200));
+        jLabel2.setText("Número de cuenta");
+        pnlPantalla.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 64, 180, 38));
 
-        txtCuenta.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        jPanel1.add(txtCuenta, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 85, 240, 32));
+        txtCuenta.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txtCuenta.setForeground(new java.awt.Color(33, 43, 48));
+        pnlPantalla.add(txtCuenta, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 64, 304, 38));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel3.setText("PIN:");
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 140, -1, -1));
+        jLabel3.setForeground(new java.awt.Color(168, 224, 200));
+        jLabel3.setText("PIN (4 dígitos)");
+        pnlPantalla.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 114, 180, 38));
 
-        txtPin.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        jPanel1.add(txtPin, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 135, 240, 32));
+        txtPin.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txtPin.setForeground(new java.awt.Color(33, 43, 48));
+        pnlPantalla.add(txtPin, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 114, 304, 38));
 
-        btnIngresar.setBackground(new java.awt.Color(39, 150, 70));
-        btnIngresar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblMensaje.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        lblMensaje.setForeground(new java.awt.Color(243, 190, 46));
+        pnlPantalla.add(lblMensaje, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 166, 490, 28));
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(168, 224, 200));
+        jLabel4.setText("Cuentas de prueba:  1001 / 1234   ·   1002 / 4321");
+        pnlPantalla.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 208, 490, 22));
+
+        jPanel1.add(pnlPantalla, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 84, 540, 249));
+
+        pnlTeclado.setBackground(new java.awt.Color(196, 203, 207));
+        pnlTeclado.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btn1.setBackground(new java.awt.Color(250, 250, 248));
+        btn1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn1.setForeground(new java.awt.Color(33, 43, 48));
+        btn1.setText("1");
+        btn1.setFocusable(false);
+        pnlTeclado.add(btn1, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 14, 62, 50));
+
+        btn2.setBackground(new java.awt.Color(250, 250, 248));
+        btn2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn2.setForeground(new java.awt.Color(33, 43, 48));
+        btn2.setText("2");
+        btn2.setFocusable(false);
+        pnlTeclado.add(btn2, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 14, 62, 50));
+
+        btn3.setBackground(new java.awt.Color(250, 250, 248));
+        btn3.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn3.setForeground(new java.awt.Color(33, 43, 48));
+        btn3.setText("3");
+        btn3.setFocusable(false);
+        pnlTeclado.add(btn3, new org.netbeans.lib.awtextra.AbsoluteConstraints(154, 14, 62, 50));
+
+        btn4.setBackground(new java.awt.Color(250, 250, 248));
+        btn4.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn4.setForeground(new java.awt.Color(33, 43, 48));
+        btn4.setText("4");
+        btn4.setFocusable(false);
+        pnlTeclado.add(btn4, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 71, 62, 50));
+
+        btn5.setBackground(new java.awt.Color(250, 250, 248));
+        btn5.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn5.setForeground(new java.awt.Color(33, 43, 48));
+        btn5.setText("5");
+        btn5.setFocusable(false);
+        pnlTeclado.add(btn5, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 71, 62, 50));
+
+        btn6.setBackground(new java.awt.Color(250, 250, 248));
+        btn6.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn6.setForeground(new java.awt.Color(33, 43, 48));
+        btn6.setText("6");
+        btn6.setFocusable(false);
+        pnlTeclado.add(btn6, new org.netbeans.lib.awtextra.AbsoluteConstraints(154, 71, 62, 50));
+
+        btn7.setBackground(new java.awt.Color(250, 250, 248));
+        btn7.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn7.setForeground(new java.awt.Color(33, 43, 48));
+        btn7.setText("7");
+        btn7.setFocusable(false);
+        pnlTeclado.add(btn7, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 128, 62, 50));
+
+        btn8.setBackground(new java.awt.Color(250, 250, 248));
+        btn8.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn8.setForeground(new java.awt.Color(33, 43, 48));
+        btn8.setText("8");
+        btn8.setFocusable(false);
+        pnlTeclado.add(btn8, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 128, 62, 50));
+
+        btn9.setBackground(new java.awt.Color(250, 250, 248));
+        btn9.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn9.setForeground(new java.awt.Color(33, 43, 48));
+        btn9.setText("9");
+        btn9.setFocusable(false);
+        pnlTeclado.add(btn9, new org.netbeans.lib.awtextra.AbsoluteConstraints(154, 128, 62, 50));
+
+        btn0.setBackground(new java.awt.Color(250, 250, 248));
+        btn0.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn0.setForeground(new java.awt.Color(33, 43, 48));
+        btn0.setText("0");
+        btn0.setFocusable(false);
+        pnlTeclado.add(btn0, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 185, 62, 50));
+
+        btnCancelar.setBackground(new java.awt.Color(196, 48, 43));
+        btnCancelar.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnCancelar.setForeground(new java.awt.Color(255, 255, 255));
+        btnCancelar.setText("CANCELAR");
+        btnCancelar.setFocusable(false);
+        pnlTeclado.add(btnCancelar, new org.netbeans.lib.awtextra.AbsoluteConstraints(226, 14, 108, 50));
+
+        btnBorrar.setBackground(new java.awt.Color(243, 190, 46));
+        btnBorrar.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnBorrar.setForeground(new java.awt.Color(33, 43, 48));
+        btnBorrar.setText("BORRAR");
+        btnBorrar.setFocusable(false);
+        pnlTeclado.add(btnBorrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(226, 71, 108, 50));
+
+        btnIngresar.setBackground(new java.awt.Color(34, 139, 84));
+        btnIngresar.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnIngresar.setForeground(new java.awt.Color(255, 255, 255));
         btnIngresar.setText("INGRESAR");
-        jPanel1.add(btnIngresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 190, 150, 40));
+        pnlTeclado.add(btnIngresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(226, 128, 108, 107));
 
-        btnSalir.setBackground(new java.awt.Color(190, 45, 45));
-        btnSalir.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnSalir.setForeground(new java.awt.Color(255, 255, 255));
-        btnSalir.setText("SALIR");
-        jPanel1.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 190, 150, 40));
+        jPanel1.add(pnlTeclado, new org.netbeans.lib.awtextra.AbsoluteConstraints(588, 84, 348, 249));
 
-        lblMensaje.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
-        lblMensaje.setForeground(new java.awt.Color(252, 186, 3));
-        lblMensaje.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jPanel1.add(lblMensaje, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 240, 720, 25));
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(33, 43, 48));
+        jLabel5.setText("¿Qué pasa en cada intento? (sin reemplazo)");
+        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 346, 540, 24));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(180, 190, 205));
-        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel4.setText("Cuentas de prueba:  1001 / 1234   ·   1002 / 4321");
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 268, 720, 20));
+        txtResolucion.setEditable(false);
+        jScrollPane1.setViewportView(txtResolucion);
 
-        txtLogica.setEditable(false);
-        txtLogica.setColumns(20);
-        txtLogica.setFont(new java.awt.Font("Monospaced", 0, 13)); // NOI18N
-        txtLogica.setRows(5);
-        jScrollPane1.setViewportView(txtLogica);
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 374, 540, 252));
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 300, 660, 270));
+        pnlProbabilidad.setBackground(new java.awt.Color(255, 255, 255));
+        pnlProbabilidad.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 720, 600));
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(33, 43, 48));
+        jLabel6.setText("Probabilidad de adivinar el PIN");
+        pnlProbabilidad.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 12, 312, 24));
+
+        lblProbabilidad.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
+        lblProbabilidad.setForeground(new java.awt.Color(196, 48, 43));
+        lblProbabilidad.setText("0.03 %");
+        pnlProbabilidad.add(lblProbabilidad, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 40, 312, 56));
+
+        lblEspacio.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblEspacio.setForeground(new java.awt.Color(33, 43, 48));
+        lblEspacio.setText("n(Ω)");
+        pnlProbabilidad.add(lblEspacio, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 106, 312, 22));
+
+        lblEvento.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblEvento.setForeground(new java.awt.Color(33, 43, 48));
+        lblEvento.setText("P(A)");
+        pnlProbabilidad.add(lblEvento, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 132, 312, 22));
+
+        lblComplemento.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblComplemento.setForeground(new java.awt.Color(33, 43, 48));
+        lblComplemento.setText("P(Aᶜ)");
+        pnlProbabilidad.add(lblComplemento, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 158, 312, 22));
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(90, 102, 108));
+        jLabel7.setText("Por eso el cajero bloquea al tercer fallo.");
+        pnlProbabilidad.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 184, 312, 22));
+
+        btnSeguridad.setBackground(new java.awt.Color(60, 78, 86));
+        btnSeguridad.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnSeguridad.setForeground(new java.awt.Color(255, 255, 255));
+        btnSeguridad.setText("VER LAS FÓRMULAS");
+        pnlProbabilidad.add(btnSeguridad, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 218, 312, 42));
+
+        jPanel1.add(pnlProbabilidad, new org.netbeans.lib.awtextra.AbsoluteConstraints(588, 350, 348, 276));
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 650));
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    public javax.swing.JButton btn0;
+    public javax.swing.JButton btn1;
+    public javax.swing.JButton btn2;
+    public javax.swing.JButton btn3;
+    public javax.swing.JButton btn4;
+    public javax.swing.JButton btn5;
+    public javax.swing.JButton btn6;
+    public javax.swing.JButton btn7;
+    public javax.swing.JButton btn8;
+    public javax.swing.JButton btn9;
+    public javax.swing.JButton btnBorrar;
+    public javax.swing.JButton btnCancelar;
     public javax.swing.JButton btnIngresar;
-    public javax.swing.JButton btnSalir;
+    public javax.swing.JButton btnSeguridad;
     public javax.swing.JLabel jLabel1;
     public javax.swing.JLabel jLabel2;
     public javax.swing.JLabel jLabel3;
     public javax.swing.JLabel jLabel4;
+    public javax.swing.JLabel jLabel5;
+    public javax.swing.JLabel jLabel6;
+    public javax.swing.JLabel jLabel7;
     public javax.swing.JPanel jPanel1;
     public javax.swing.JScrollPane jScrollPane1;
+    public javax.swing.JLabel lblComplemento;
+    public javax.swing.JLabel lblEspacio;
+    public javax.swing.JLabel lblEvento;
+    public javax.swing.JLabel lblMateria;
     public javax.swing.JLabel lblMensaje;
+    public javax.swing.JLabel lblProbabilidad;
+    public javax.swing.JLabel lblTitulo;
+    public javax.swing.JPanel pnlCabecera;
+    public javax.swing.JPanel pnlPantalla;
+    public javax.swing.JPanel pnlProbabilidad;
+    public javax.swing.JPanel pnlTeclado;
     public javax.swing.JTextField txtCuenta;
-    public javax.swing.JTextArea txtLogica;
     public javax.swing.JPasswordField txtPin;
+    public javax.swing.JEditorPane txtResolucion;
     // End of variables declaration//GEN-END:variables
 }

@@ -1,11 +1,13 @@
 package Controller;
 
 import Model.Cajero;
+import Model.Ejercicio;
 import View.VistaDeposito;
 import View.VistaLogin;
 import View.VistaMenu;
 import View.VistaMovimientos;
 import View.VistaRetiro;
+import View.VistaSeguridad;
 
 public class ControladorMenu {
 
@@ -31,13 +33,18 @@ public class ControladorMenu {
             new ControladorMovimientos(modelo, new VistaMovimientos(), this).mostrar();
         });
         vista.btnConsultar.addActionListener(e ->
-                vista.lblSaldo.setText("Saldo: $" + modelo.getSesion().getSaldo()));
+                vista.lblSaldo.setText(Cajero.dinero(modelo.getSesion().getSaldo())));
+        vista.btnSeguridad.addActionListener(e -> {
+            vista.setVisible(false);
+            new ControladorSeguridad(new VistaSeguridad(), vista).mostrar();
+        });
         vista.btnSalir.addActionListener(e -> salir());
     }
 
     public void mostrar() {
         vista.lblBienvenida.setText("Hola, " + modelo.getSesion().getTitular());
-        vista.lblSaldo.setText("Saldo: ****");
+        vista.lblCuenta.setText("Cuenta " + modelo.getSesion().getNumero());
+        vista.lblSaldo.setText("$ ****");
         vista.setVisible(true);
     }
 
@@ -46,7 +53,8 @@ public class ControladorMenu {
         vista.dispose();
         login.txtCuenta.setText("");
         login.lblMensaje.setText("");
-        login.txtLogica.setText("");
+        login.txtResolucion.setText(Ejercicio.intentos(0));
         login.setVisible(true);
+        login.txtCuenta.requestFocusInWindow();
     }
 }

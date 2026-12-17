@@ -19,65 +19,113 @@ public class VistaMovimientos extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        pnlCabecera = new javax.swing.JPanel();
+        lblTitulo = new javax.swing.JLabel();
+        btnVolver = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblMovimientos = new javax.swing.JTable();
-        jLabel2 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        txtCuantificadores = new javax.swing.JTextArea();
-        btnVolver = new javax.swing.JButton();
+        txtUnion = new javax.swing.JEditorPane();
+        pnlResumen = new javax.swing.JPanel();
+        lblPorcentaje = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        barRechazados = new javax.swing.JProgressBar();
+        lblConteo = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        txtResolucion = new javax.swing.JEditorPane();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Cajero Automático - Movimientos");
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(20, 33, 61));
+        jPanel1.setBackground(new java.awt.Color(226, 230, 233));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(252, 186, 3));
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("MOVIMIENTOS");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 760, 40));
+        pnlCabecera.setBackground(new java.awt.Color(11, 93, 75));
+        pnlCabecera.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jScrollPane1.setViewportView(tblMovimientos);
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lblTitulo.setText("MOVIMIENTOS");
+        pnlCabecera.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 12, 600, 40));
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 75, 700, 250));
-
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Cuantificadores:");
-        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 335, -1, -1));
-
-        txtCuantificadores.setEditable(false);
-        txtCuantificadores.setColumns(20);
-        txtCuantificadores.setFont(new java.awt.Font("Monospaced", 0, 13)); // NOI18N
-        txtCuantificadores.setRows(5);
-        jScrollPane2.setViewportView(txtCuantificadores);
-
-        jPanel1.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 360, 700, 130));
-
-        btnVolver.setBackground(new java.awt.Color(190, 45, 45));
+        btnVolver.setBackground(new java.awt.Color(7, 66, 53));
         btnVolver.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnVolver.setForeground(new java.awt.Color(255, 255, 255));
         btnVolver.setText("VOLVER");
-        jPanel1.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 505, 160, 40));
+        pnlCabecera.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(806, 13, 130, 38));
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 760, 580));
+        jPanel1.add(pnlCabecera, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 64));
+
+        tblMovimientos.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblMovimientos.setRowHeight(27);
+        jScrollPane1.setViewportView(tblMovimientos);
+
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 80, 500, 190));
+
+        txtUnion.setEditable(false);
+        jScrollPane2.setViewportView(txtUnion);
+
+        jPanel1.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 80, 396, 104));
+
+        pnlResumen.setBackground(new java.awt.Color(16, 52, 46));
+        pnlResumen.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblPorcentaje.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        lblPorcentaje.setForeground(new java.awt.Color(243, 190, 46));
+        lblPorcentaje.setText("0.00 %");
+        pnlResumen.add(lblPorcentaje, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 6, 170, 64));
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("Probabilidad de rechazo");
+        pnlResumen.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(186, 8, 200, 20));
+
+        barRechazados.setBackground(new java.awt.Color(38, 92, 81));
+        barRechazados.setForeground(new java.awt.Color(243, 190, 46));
+        pnlResumen.add(barRechazados, new org.netbeans.lib.awtextra.AbsoluteConstraints(186, 32, 194, 12));
+
+        lblConteo.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblConteo.setForeground(new java.awt.Color(168, 224, 200));
+        lblConteo.setText("0 rechazados de 0");
+        pnlResumen.add(lblConteo, new org.netbeans.lib.awtextra.AbsoluteConstraints(186, 50, 200, 20));
+
+        jPanel1.add(pnlResumen, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 194, 396, 76));
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(33, 43, 48));
+        jLabel2.setText("Resolución: se eligen movimientos al azar para revisarlos");
+        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 280, 900, 24));
+
+        txtResolucion.setEditable(false);
+        jScrollPane3.setViewportView(txtResolucion);
+
+        jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 308, 912, 350));
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 680));
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    public javax.swing.JProgressBar barRechazados;
     public javax.swing.JButton btnVolver;
     public javax.swing.JLabel jLabel1;
     public javax.swing.JLabel jLabel2;
     public javax.swing.JPanel jPanel1;
     public javax.swing.JScrollPane jScrollPane1;
     public javax.swing.JScrollPane jScrollPane2;
+    public javax.swing.JScrollPane jScrollPane3;
+    public javax.swing.JLabel lblConteo;
+    public javax.swing.JLabel lblPorcentaje;
+    public javax.swing.JLabel lblTitulo;
+    public javax.swing.JPanel pnlCabecera;
+    public javax.swing.JPanel pnlResumen;
     public javax.swing.JTable tblMovimientos;
-    public javax.swing.JTextArea txtCuantificadores;
+    public javax.swing.JEditorPane txtResolucion;
+    public javax.swing.JEditorPane txtUnion;
     // End of variables declaration//GEN-END:variables
 }
