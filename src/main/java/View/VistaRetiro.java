@@ -19,76 +19,241 @@ public class VistaRetiro extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        pnlCabecera = new javax.swing.JPanel();
+        lblTitulo = new javax.swing.JLabel();
+        btnVolver = new javax.swing.JButton();
+        pnlPantalla = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         txtMonto = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        btnRetirar = new javax.swing.JButton();
-        btnVolver = new javax.swing.JButton();
+        btnRapido20 = new javax.swing.JButton();
+        btnRapido50 = new javax.swing.JButton();
+        btnRapido100 = new javax.swing.JButton();
+        btnRapido200 = new javax.swing.JButton();
         lblMensaje = new javax.swing.JLabel();
+        pnlTeclado = new javax.swing.JPanel();
+        btn1 = new javax.swing.JButton();
+        btn2 = new javax.swing.JButton();
+        btn3 = new javax.swing.JButton();
+        btn4 = new javax.swing.JButton();
+        btn5 = new javax.swing.JButton();
+        btn6 = new javax.swing.JButton();
+        btn7 = new javax.swing.JButton();
+        btn8 = new javax.swing.JButton();
+        btn9 = new javax.swing.JButton();
+        btn0 = new javax.swing.JButton();
+        btnCancelar = new javax.swing.JButton();
+        btnBorrar = new javax.swing.JButton();
+        btnRetirar = new javax.swing.JButton();
+        lblPregunta = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        txtLogica = new javax.swing.JTextArea();
+        txtResolucion = new javax.swing.JEditorPane();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Cajero Automático - Retiro");
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(20, 33, 61));
+        jPanel1.setBackground(new java.awt.Color(226, 230, 233));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(252, 186, 3));
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("RETIRO DE EFECTIVO");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 720, 40));
+        pnlCabecera.setBackground(new java.awt.Color(11, 93, 75));
+        pnlCabecera.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Monto a retirar ($):");
-        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 90, -1, -1));
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lblTitulo.setText("RETIRO DE EFECTIVO");
+        pnlCabecera.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 12, 600, 40));
 
-        txtMonto.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        jPanel1.add(txtMonto, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 85, 240, 32));
-
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(180, 190, 205));
-        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel3.setText("Solo múltiplos de $10  ·  máximo $500 por retiro");
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 125, 720, 20));
-
-        btnRetirar.setBackground(new java.awt.Color(39, 150, 70));
-        btnRetirar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnRetirar.setForeground(new java.awt.Color(255, 255, 255));
-        btnRetirar.setText("RETIRAR");
-        jPanel1.add(btnRetirar, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 155, 150, 40));
-
-        btnVolver.setBackground(new java.awt.Color(190, 45, 45));
+        btnVolver.setBackground(new java.awt.Color(7, 66, 53));
         btnVolver.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnVolver.setForeground(new java.awt.Color(255, 255, 255));
         btnVolver.setText("VOLVER");
-        jPanel1.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 155, 150, 40));
+        pnlCabecera.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(806, 13, 130, 38));
+
+        jPanel1.add(pnlCabecera, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 64));
+
+        pnlPantalla.setBackground(new java.awt.Color(16, 52, 46));
+        pnlPantalla.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(168, 224, 200));
+        jLabel1.setText("Escriba el monto o elija uno rápido");
+        pnlPantalla.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 16, 490, 24));
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("$");
+        pnlPantalla.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 52, 40, 50));
+
+        txtMonto.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
+        txtMonto.setForeground(new java.awt.Color(33, 43, 48));
+        pnlPantalla.add(txtMonto, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 52, 454, 50));
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(168, 224, 200));
+        jLabel3.setText("Solo múltiplos de $10  ·  máximo $500 por retiro");
+        pnlPantalla.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 106, 490, 20));
+
+        btnRapido20.setBackground(new java.awt.Color(38, 92, 81));
+        btnRapido20.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        btnRapido20.setForeground(new java.awt.Color(255, 255, 255));
+        btnRapido20.setText("$20");
+        pnlPantalla.add(btnRapido20, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 132, 115, 38));
+
+        btnRapido50.setBackground(new java.awt.Color(38, 92, 81));
+        btnRapido50.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        btnRapido50.setForeground(new java.awt.Color(255, 255, 255));
+        btnRapido50.setText("$50");
+        pnlPantalla.add(btnRapido50, new org.netbeans.lib.awtextra.AbsoluteConstraints(149, 132, 115, 38));
+
+        btnRapido100.setBackground(new java.awt.Color(38, 92, 81));
+        btnRapido100.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        btnRapido100.setForeground(new java.awt.Color(255, 255, 255));
+        btnRapido100.setText("$100");
+        pnlPantalla.add(btnRapido100, new org.netbeans.lib.awtextra.AbsoluteConstraints(274, 132, 115, 38));
+
+        btnRapido200.setBackground(new java.awt.Color(38, 92, 81));
+        btnRapido200.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        btnRapido200.setForeground(new java.awt.Color(255, 255, 255));
+        btnRapido200.setText("$200");
+        pnlPantalla.add(btnRapido200, new org.netbeans.lib.awtextra.AbsoluteConstraints(399, 132, 115, 38));
 
         lblMensaje.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
-        lblMensaje.setForeground(new java.awt.Color(252, 186, 3));
-        lblMensaje.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jPanel1.add(lblMensaje, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 205, 720, 25));
+        lblMensaje.setForeground(new java.awt.Color(243, 190, 46));
+        pnlPantalla.add(lblMensaje, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 184, 490, 48));
 
-        txtLogica.setEditable(false);
-        txtLogica.setColumns(20);
-        txtLogica.setFont(new java.awt.Font("Monospaced", 0, 13)); // NOI18N
-        txtLogica.setRows(5);
-        jScrollPane1.setViewportView(txtLogica);
+        jPanel1.add(pnlPantalla, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 84, 540, 249));
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 240, 660, 350));
+        pnlTeclado.setBackground(new java.awt.Color(196, 203, 207));
+        pnlTeclado.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 720, 620));
+        btn1.setBackground(new java.awt.Color(250, 250, 248));
+        btn1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn1.setForeground(new java.awt.Color(33, 43, 48));
+        btn1.setText("1");
+        btn1.setFocusable(false);
+        pnlTeclado.add(btn1, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 14, 62, 50));
+
+        btn2.setBackground(new java.awt.Color(250, 250, 248));
+        btn2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn2.setForeground(new java.awt.Color(33, 43, 48));
+        btn2.setText("2");
+        btn2.setFocusable(false);
+        pnlTeclado.add(btn2, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 14, 62, 50));
+
+        btn3.setBackground(new java.awt.Color(250, 250, 248));
+        btn3.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn3.setForeground(new java.awt.Color(33, 43, 48));
+        btn3.setText("3");
+        btn3.setFocusable(false);
+        pnlTeclado.add(btn3, new org.netbeans.lib.awtextra.AbsoluteConstraints(154, 14, 62, 50));
+
+        btn4.setBackground(new java.awt.Color(250, 250, 248));
+        btn4.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn4.setForeground(new java.awt.Color(33, 43, 48));
+        btn4.setText("4");
+        btn4.setFocusable(false);
+        pnlTeclado.add(btn4, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 71, 62, 50));
+
+        btn5.setBackground(new java.awt.Color(250, 250, 248));
+        btn5.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn5.setForeground(new java.awt.Color(33, 43, 48));
+        btn5.setText("5");
+        btn5.setFocusable(false);
+        pnlTeclado.add(btn5, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 71, 62, 50));
+
+        btn6.setBackground(new java.awt.Color(250, 250, 248));
+        btn6.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn6.setForeground(new java.awt.Color(33, 43, 48));
+        btn6.setText("6");
+        btn6.setFocusable(false);
+        pnlTeclado.add(btn6, new org.netbeans.lib.awtextra.AbsoluteConstraints(154, 71, 62, 50));
+
+        btn7.setBackground(new java.awt.Color(250, 250, 248));
+        btn7.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn7.setForeground(new java.awt.Color(33, 43, 48));
+        btn7.setText("7");
+        btn7.setFocusable(false);
+        pnlTeclado.add(btn7, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 128, 62, 50));
+
+        btn8.setBackground(new java.awt.Color(250, 250, 248));
+        btn8.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn8.setForeground(new java.awt.Color(33, 43, 48));
+        btn8.setText("8");
+        btn8.setFocusable(false);
+        pnlTeclado.add(btn8, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 128, 62, 50));
+
+        btn9.setBackground(new java.awt.Color(250, 250, 248));
+        btn9.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn9.setForeground(new java.awt.Color(33, 43, 48));
+        btn9.setText("9");
+        btn9.setFocusable(false);
+        pnlTeclado.add(btn9, new org.netbeans.lib.awtextra.AbsoluteConstraints(154, 128, 62, 50));
+
+        btn0.setBackground(new java.awt.Color(250, 250, 248));
+        btn0.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btn0.setForeground(new java.awt.Color(33, 43, 48));
+        btn0.setText("0");
+        btn0.setFocusable(false);
+        pnlTeclado.add(btn0, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 185, 62, 50));
+
+        btnCancelar.setBackground(new java.awt.Color(196, 48, 43));
+        btnCancelar.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnCancelar.setForeground(new java.awt.Color(255, 255, 255));
+        btnCancelar.setText("CANCELAR");
+        btnCancelar.setFocusable(false);
+        pnlTeclado.add(btnCancelar, new org.netbeans.lib.awtextra.AbsoluteConstraints(226, 14, 108, 50));
+
+        btnBorrar.setBackground(new java.awt.Color(243, 190, 46));
+        btnBorrar.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnBorrar.setForeground(new java.awt.Color(33, 43, 48));
+        btnBorrar.setText("BORRAR");
+        btnBorrar.setFocusable(false);
+        pnlTeclado.add(btnBorrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(226, 71, 108, 50));
+
+        btnRetirar.setBackground(new java.awt.Color(34, 139, 84));
+        btnRetirar.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnRetirar.setForeground(new java.awt.Color(255, 255, 255));
+        btnRetirar.setText("RETIRAR");
+        pnlTeclado.add(btnRetirar, new org.netbeans.lib.awtextra.AbsoluteConstraints(226, 128, 108, 107));
+
+        jPanel1.add(pnlTeclado, new org.netbeans.lib.awtextra.AbsoluteConstraints(588, 84, 348, 249));
+
+        lblPregunta.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        lblPregunta.setForeground(new java.awt.Color(33, 43, 48));
+        lblPregunta.setText("Ejercicio");
+        jPanel1.add(lblPregunta, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 343, 912, 24));
+
+        txtResolucion.setEditable(false);
+        jScrollPane1.setViewportView(txtResolucion);
+
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 371, 912, 289));
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 680));
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    public javax.swing.JButton btn0;
+    public javax.swing.JButton btn1;
+    public javax.swing.JButton btn2;
+    public javax.swing.JButton btn3;
+    public javax.swing.JButton btn4;
+    public javax.swing.JButton btn5;
+    public javax.swing.JButton btn6;
+    public javax.swing.JButton btn7;
+    public javax.swing.JButton btn8;
+    public javax.swing.JButton btn9;
+    public javax.swing.JButton btnBorrar;
+    public javax.swing.JButton btnCancelar;
+    public javax.swing.JButton btnRapido100;
+    public javax.swing.JButton btnRapido20;
+    public javax.swing.JButton btnRapido200;
+    public javax.swing.JButton btnRapido50;
     public javax.swing.JButton btnRetirar;
     public javax.swing.JButton btnVolver;
     public javax.swing.JLabel jLabel1;
@@ -97,7 +262,12 @@ public class VistaRetiro extends javax.swing.JFrame {
     public javax.swing.JPanel jPanel1;
     public javax.swing.JScrollPane jScrollPane1;
     public javax.swing.JLabel lblMensaje;
-    public javax.swing.JTextArea txtLogica;
+    public javax.swing.JLabel lblPregunta;
+    public javax.swing.JLabel lblTitulo;
+    public javax.swing.JPanel pnlCabecera;
+    public javax.swing.JPanel pnlPantalla;
+    public javax.swing.JPanel pnlTeclado;
     public javax.swing.JTextField txtMonto;
+    public javax.swing.JEditorPane txtResolucion;
     // End of variables declaration//GEN-END:variables
 }
