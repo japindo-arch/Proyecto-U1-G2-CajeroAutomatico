@@ -3,6 +3,7 @@ package Model;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class Cajero {
@@ -14,7 +15,8 @@ public class Cajero {
     private final List<Movimiento> movimientos = new ArrayList<>();
     private Cuenta sesion;
     private String mensaje = "";
-    private String explicacion = "";
+    private int fallidos;            // PIN incorrectos de la última cuenta usada
+    private Ejercicio ejercicio;     // problema resuelto con la última operación
 
     public Cajero() {
         // Cuentas de prueba (número / PIN)
@@ -24,129 +26,112 @@ public class Cajero {
 
     private void agregar(Cuenta c) { cuentas.put(c.getNumero(), c); }
 
-    // Ingreso:  A ↔ (p ∧ q ∧ ¬r)
     public boolean ingresar(String numero, String pin) {
         Cuenta c = cuentas.get(numero);
-        boolean p = c != null;
-        boolean q = p && Logica.esPin(pin) && c.pinCorrecto(pin);
-        boolean r = p && c.isBloqueada();   // una cuenta que no existe no está bloqueada
-
-        boolean ok = p && q && !r;
-        explicacion = Logica.explicar("se permite el ingreso",
-                new String[]{"p", "q", "r"},
-                new String[]{"La cuenta existe", "El PIN es correcto", "La cuenta está bloqueada"},
-                new boolean[]{p, q, r},
-                new boolean[]{false, false, true});   // r entra negada: ¬r
-
-        if (ok) {
-            c.reiniciarIntentos();
-            sesion = c;
-            mensaje = "Bienvenido " + c.getTitular();
-        } else if (!p) {
+        if (c == null) {
+            fallidos = 0;
             mensaje = "La cuenta no existe";
-        } else if (r) {
-            mensaje = "Cuenta bloqueada";
-        } else {
-            c.fallarPin();
-            mensaje = c.isBloqueada() ? "PIN incorrecto. Cuenta BLOQUEADA"
-                                      : "PIN incorrecto. Intentos: " + c.getIntentos() + " de 3";
-            if (c.isBloqueada()) {
-                explicacion += "\nSilogismo hipotético: si falla 3 veces → se bloquea; "
-                             + "si se bloquea → no ingresa  ∴ si falla 3 veces → no ingresa\n";
-            }
+            return false;
         }
-        return ok;
+        if (c.isBloqueada()) {
+            fallidos = c.getIntentos();
+            mensaje = "Cuenta bloqueada";
+            return false;
+        }
+        if (!c.pinCorrecto(pin)) {
+            c.fallarPin();
+            fallidos = c.getIntentos();
+            mensaje = c.isBloqueada() ? "PIN incorrecto. Cuenta BLOQUEADA"
+                                      : "PIN incorrecto. Intentos: " + fallidos + " de 3";
+            return false;
+        }
+        c.reiniciarIntentos();
+        fallidos = 0;
+        sesion = c;
+        mensaje = "Bienvenido " + c.getTitular();
+        return true;
     }
 
-    // Retiro:  A ↔ (p ∧ q ∧ r)
     public boolean retirar(String texto) {
-        String w = texto.trim();
-        if (!Logica.esPalabra(w)) {
-            return rechazarNoNumero("RETIRO", w);
-        }
-        // Cada proposición se evalúa por separado: ninguna depende de otra
-        double monto = Double.parseDouble(w);
-        boolean p = Logica.esMontoRetiro(w);
-        boolean q = monto <= sesion.getSaldo();
-        boolean r = monto <= MAX_RETIRO;
+        double monto = leerMonto(texto);
+        mensaje = "";
+        if (monto <= 0) mensaje = "Ingrese un monto válido, solo números.";
+        else if (monto % 10 != 0) mensaje = "El monto debe ser múltiplo de 10.";
+        else if (monto > MAX_RETIRO) mensaje = "Máximo " + dinero(MAX_RETIRO) + " por retiro.";
+        else if (monto > sesion.getSaldo()) mensaje = "Saldo insuficiente.";
 
-        boolean ok = Logica.conjuncion(new boolean[]{p, q, r});
-        explicacion = "Gramática: " + Logica.derivar(w) + "\n\n"
-                + Logica.explicar("se aprueba el retiro",
-                        new String[]{"p", "q", "r"},
-                        new String[]{"El monto pertenece al lenguaje (múltiplo de 10, sin ceros a la izquierda)",
-                                     "Monto ≤ saldo ($" + sesion.getSaldo() + ")", "Monto ≤ $" + MAX_RETIRO},
-                        new boolean[]{p, q, r});
-
+        boolean ok = mensaje.isEmpty();
         if (ok) {
             sesion.retirar(monto);
-            mensaje = "Retire su dinero. Saldo: $" + sesion.getSaldo();
+            ejercicio = Ejercicio.ordenDeBilletes(billetes((int) monto));
+            mensaje = "Retire su dinero. Saldo: " + dinero(sesion.getSaldo());
         } else {
-            // Se informan todas las condiciones que fallaron
-            StringBuilder m = new StringBuilder();
-            if (!p) m.append("Debe ser múltiplo de 10 y sin ceros a la izquierda. ");
-            if (!q) m.append("Saldo insuficiente. ");
-            if (!r) m.append("Máximo $").append(MAX_RETIRO).append(" por retiro.");
-            mensaje = m.toString().trim();
+            ejercicio = Ejercicio.aviso("El retiro fue rechazado: no salieron billetes",
+                    "Haga un retiro válido, por ejemplo $120, para ver el ejercicio.");
         }
         movimientos.add(new Movimiento("RETIRO", monto, ok, sesion.getSaldo()));
         return ok;
     }
 
-    // Depósito:  A ↔ (p ∧ q)
     public boolean depositar(String texto) {
-        String w = texto.trim();
-        if (!Logica.esPalabra(w)) {
-            return rechazarNoNumero("DEPOSITO", w);
-        }
-        double monto = Double.parseDouble(w);
-        boolean p = Logica.esEntero(w);
-        boolean q = monto <= MAX_DEPOSITO;
+        double monto = leerMonto(texto);
+        mensaje = "";
+        if (monto <= 0) mensaje = "Ingrese un monto válido, solo números.";
+        else if (monto > MAX_DEPOSITO) mensaje = "Máximo " + dinero(MAX_DEPOSITO) + " por depósito.";
 
-        boolean ok = Logica.conjuncion(new boolean[]{p, q});
-        explicacion = Logica.explicar("se acepta el depósito",
-                new String[]{"p", "q"},
-                new String[]{"El monto es un entero positivo sin ceros a la izquierda",
-                             "Monto ≤ $" + MAX_DEPOSITO},
-                new boolean[]{p, q});
-
+        boolean ok = mensaje.isEmpty();
         if (ok) {
             sesion.depositar(monto);
-            mensaje = "Depósito exitoso. Saldo: $" + sesion.getSaldo();
+            int comprobante = 10000 + (int) (Math.random() * 90000);    // 10000 a 99999
+            ejercicio = Ejercicio.comprobante(comprobante);
+            mensaje = "Depósito exitoso. Saldo: " + dinero(sesion.getSaldo()) + "<br>Comprobante N.º " + comprobante;
         } else {
-            StringBuilder m = new StringBuilder();
-            if (!p) m.append("Monto inválido (sin ceros a la izquierda y mayor a 0). ");
-            if (!q) m.append("Máximo $").append(MAX_DEPOSITO).append(".");
-            mensaje = m.toString().trim();
+            ejercicio = Ejercicio.aviso("El depósito fue rechazado: no hay comprobante",
+                    "Haga un depósito válido, por ejemplo $50, para ver el ejercicio.");
         }
         movimientos.add(new Movimiento("DEPOSITO", monto, ok, sesion.getSaldo()));
         return ok;
     }
 
-    /*
-     * Si el texto tiene símbolos fuera de Σ = {0..9} (letras, signos o vacío),
-     * no representa un monto. "abc ≤ saldo" no es V ni F, así que NO es una
-     * proposición: la operación se rechaza antes de armar p, q, r.
-     */
-    private boolean rechazarNoNumero(String tipo, String w) {
-        mensaje = "Ingrese solo números";
-        explicacion = "Entrada: \"" + w + "\"\n\n"
-                + "w ∉ Σ*  (Σ = {0,1,2,3,4,5,6,7,8,9}): tiene símbolos que no son del alfabeto"
-                + (w.isEmpty() ? " (está vacía)" : "") + ".\n\n"
-                + "Como w no representa un monto, enunciados como \"w ≤ saldo\" no son\n"
-                + "verdaderos ni falsos: NO son proposiciones. Por eso no se evalúan\n"
-                + "p, q, r y la operación se rechaza.\n";
-        movimientos.add(new Movimiento(tipo, 0, false, sesion.getSaldo()));
-        return false;
+    // Devuelve 0 si el texto no es un número entero
+    private static double leerMonto(String texto) {
+        String t = texto.trim();
+        return t.matches("[0-9]+") ? Double.parseDouble(t) : 0;
     }
 
-    // Cuantificadores sobre los movimientos
-    public String cuantificadores() {
-        return "∀m: m fue aprobado        = " + Logica.vf(Logica.paraTodo(movimientos, Movimiento::isAprobado)) + "\n"
-             + "∃m: m fue rechazado       = " + Logica.vf(Logica.existe(movimientos, m -> !m.isAprobado())) + "\n"
-             + "∃m: m es un depósito      = " + Logica.vf(Logica.existe(movimientos, m -> m.getTipo().equals("DEPOSITO"))) + "\n"
-             + "∀m: saldo de m ≥ 0        = " + Logica.vf(Logica.paraTodo(movimientos, m -> m.getSaldo() >= 0)) + "\n"
-             + "Ley: ¬∀m aprobado(m) ≡ ∃m ¬aprobado(m)";
+    // Cantidad de billetes de 50, 20 y 10 que entrega el cajero
+    public static int[] billetes(int monto) {
+        int de50 = monto / 50;
+        int resto = monto % 50;
+        int de20 = resto / 20;
+        int de10 = (resto % 20) / 10;
+        return new int[]{de50, de20, de10};
+    }
+
+    // Probabilidad de movimientos rechazados, con el historial de la sesión
+    public Ejercicio probabilidadHistorial() {
+        int aprobados = 0;
+        for (Movimiento m : movimientos) {
+            if (m.isAprobado()) aprobados++;
+        }
+        return Ejercicio.historial(aprobados, movimientos.size() - aprobados);
+    }
+
+    // Unión de eventos: que el movimiento sea retiro o que sea rechazado
+    public String unionHistorial() {
+        int retiros = 0, rechazados = 0, ambos = 0;
+        for (Movimiento m : movimientos) {
+            boolean esRetiro = m.getTipo().equals("RETIRO");
+            if (esRetiro) retiros++;
+            if (!m.isAprobado()) rechazados++;
+            if (esRetiro && !m.isAprobado()) ambos++;
+        }
+        return Ejercicio.union(movimientos.size(), retiros, rechazados, ambos);
+    }
+
+    // Texto con 2 decimales, ej. $850.00
+    public static String dinero(double valor) {
+        return String.format(Locale.US, "$%.2f", valor);
     }
 
     public void salir() {
@@ -157,5 +142,6 @@ public class Cajero {
     public Cuenta getSesion() { return sesion; }
     public List<Movimiento> getMovimientos() { return movimientos; }
     public String getMensaje() { return mensaje; }
-    public String getExplicacion() { return explicacion; }
+    public int getFallidos() { return fallidos; }
+    public Ejercicio getEjercicio() { return ejercicio; }
 }
